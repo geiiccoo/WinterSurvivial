@@ -4,6 +4,8 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.items.Bedroll;
+import game.items.Bottle;
 
 import java.util.Arrays;
 import java.util.List;
@@ -34,6 +36,8 @@ public class Earth extends World {
         this.addGameMap(gameMap);
 
         Player player = new Player("Explorer", 'ඞ', 100);
+        player.addItemToInventory(new Bedroll());
+        player.addItemToInventory(new Bottle());
         this.addPlayer(player, gameMap.at(1, 1));
     }
 }
