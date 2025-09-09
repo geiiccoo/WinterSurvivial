@@ -14,9 +14,18 @@ import edu.monash.fit2099.engine.positions.Location;
 /**
  * Class representing the Player.
  * @author Adrian Kristanto
+ * Modified by:
+ * @author Reico Kok Tong Shin
  */
 public class Player extends Actor {
+    /**
+     * Current hydration level
+     */
     private int hydration;
+
+    /**
+     * Current warmth level
+     */
     private int warmth;
 
     /**
@@ -34,6 +43,11 @@ public class Player extends Actor {
         this.warmth = 30;
     }
 
+    /**
+     * Decreases the player's hydration and warmth level each turn.
+     * If player has DRINKING ability, hydration +4 and removes the ability.
+     * Otherwise, hydration and warmth -1.
+     */
     private void decreaseLevels() {
         if (this.hasAbility(Abilities.DRINKING)) {
             hydration += 4;
@@ -44,6 +58,11 @@ public class Player extends Actor {
         warmth--;
     }
 
+    /**
+     * Determines if the player is conscious.
+     *
+     * @return  true if the player is conscious, false otherwise
+     */
     @Override
     public boolean isConscious() {
         return super.isConscious()
@@ -51,6 +70,13 @@ public class Player extends Actor {
                 && warmth >= 0;
     }
 
+    /**
+     * Handles the player becoming unconscious and determines the cause.
+     * Removes the player from the game map and returns a message describing why player became unconscious.
+     *
+     * @param map where the actor fell unconscious
+     * @return  A string describing why the player became unconscious
+     */
     @Override
     public String unconscious(GameMap map) {
         String reason;
@@ -68,12 +94,29 @@ public class Player extends Actor {
         return "The Explorer has become unconscious due to " + reason;
     }
 
+    /**
+     * Displays the player's current statistics including health, hydration, and warmth.
+     *
+     * @param display   The display object used to show the statistics to the user
+     */
     private void displayStatistics(Display display) {
         display.println(name + " ("+ this.getAttribute(BaseAttributes.HEALTH) + "/" + this.getMaximumAttribute(BaseAttributes.HEALTH) + ")");
         display.println("Hydration: " + hydration);
         display.println("Warmth: " + warmth);
     }
 
+    /**
+     * Executes the player's turn in the game.
+     * Checks consciousness, handles multi-turn actions, decreases survival levels,
+     * displays statistics, and presents available actions to the player.
+     *
+     * @param actions collection of possible Actions for this Actor
+     * @param lastAction The Action this Actor took last turn. Can do
+     * interesting things in conjunction with Action.getNextAction()
+     * @param map the map containing the Actor
+     * @param display the I/O object to which messages may be written
+     * @return  The action chosen by the player for this turn
+     */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         if (!isConscious()) {
