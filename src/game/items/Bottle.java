@@ -3,7 +3,7 @@ package game.items;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
-import edu.monash.fit2099.engine.positions.Location;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.DrinkAction;
 
 /**
@@ -48,16 +48,16 @@ public class Bottle extends Item {
     }
 
     /**
-     * Returns the list of actions that can be performed with this bottle.
+     * Returns the list of actions that the owner can perform with this bottle.
      *
-     * @param otherActor the other actor
-     * @param location the location of the other actor
+     * @param otherActor the actor that owns the item
+     * @param map the map where the actor is performing the action on
      * @return  ActionList containing available actions for this bottle
      */
     @Override
-    public ActionList allowableActions(Actor otherActor, Location location) {
-        ActionList actions = super.allowableActions(otherActor, location);
-        if (!isEmpty() && location.getActor() == otherActor) {
+    public ActionList allowableActions(Actor otherActor, GameMap map) {
+        ActionList actions = super.allowableActions(otherActor, map);
+        if (!isEmpty()) {
             actions.add(new DrinkAction(this));
         }
         return actions;
