@@ -6,5 +6,6 @@ package game;
  */
 public enum Abilities {
     SLEEPING,
-    DRINKING
+    DRINKING,
+    CAN_ATTACK
 }

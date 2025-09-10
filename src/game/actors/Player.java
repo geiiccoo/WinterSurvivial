@@ -1,4 +1,4 @@
-package game;
+package game.actors;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
@@ -10,6 +10,8 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.positions.Location;
+import game.Abilities;
+import game.weapons.BareFist;
 
 /**
  * Class representing the Player.
@@ -37,6 +39,7 @@ public class Player extends Actor {
      */
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
+        this.enableAbility(Abilities.CAN_ATTACK);
         this.setIntrinsicWeapon(new BareFist());
 
         this.hydration = 20;
@@ -68,30 +71,6 @@ public class Player extends Actor {
         return super.isConscious()
                 && hydration >= 0
                 && warmth >= 0;
-    }
-
-    /**
-     * Handles the player becoming unconscious and determines the cause.
-     * Removes the player from the game map and returns a message describing why player became unconscious.
-     *
-     * @param map where the actor fell unconscious
-     * @return  A string describing why the player became unconscious
-     */
-    @Override
-    public String unconscious(GameMap map) {
-        String reason;
-        if (this.getAttribute(BaseAttributes.HEALTH) <= 0) {
-            reason = "injuries";
-        } else if (hydration < 0) {
-            reason = "dehydration";
-        } else if (warmth < 0) {
-            reason = "freezing";
-        } else {
-            reason = "unknown causes";
-        }
-
-        map.removeActor(this);
-        return "The Explorer has become unconscious due to " + reason;
     }
 
     /**

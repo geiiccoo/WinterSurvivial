@@ -4,6 +4,10 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.actors.Bear;
+import game.actors.Deer;
+import game.actors.Player;
+import game.actors.Wolf;
 import game.items.Bedroll;
 import game.items.Bottle;
 
@@ -50,6 +54,9 @@ public class Earth extends World {
 
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
         this.addGameMap(gameMap);
+        gameMap.at(1,3).addActor(new Deer());
+        gameMap.at(3,3).addActor(new Wolf());
+        gameMap.at(3,1).addActor(new Bear());
 
         Player player = new Player("Explorer", 'ඞ', 100);
         player.addItemToInventory(new Bedroll());
