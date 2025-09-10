@@ -10,12 +10,20 @@ import edu.monash.fit2099.engine.positions.Location;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * Class representing a behavior that makes an actor wander randomly around the game map.
+ * The actor will attempt to move to a random adjacent location that it can enter.
+ */
 public class WanderBehaviour implements Behaviour {
+    /**
+     * Random number generator for selecting movement directions
+     */
     private final Random random = new Random();
 
     /**
-     * Returns a MoveAction to wander to a random location, if possible.
-     * If no movement is possible, returns null.
+     * Generates a random movement action for the actor.
+     * Examines all possible exits from the actor's current location
+     * and randomly selects one that the actor can move to.
      *
      * @param actor the Actor enacting the behaviour
      * @param map the map that actor is currently on
