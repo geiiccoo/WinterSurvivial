@@ -10,6 +10,9 @@ import game.actors.Player;
 import game.actors.Wolf;
 import game.items.Bedroll;
 import game.items.Bottle;
+import game.trees.AppleTree;
+import game.trees.HazelnutTree;
+import game.trees.YewBerryTree;
 
 import java.util.Arrays;
 import java.util.List;
@@ -38,14 +41,17 @@ public class Earth extends World {
     public void constructWorld() throws Exception {
         DefaultGroundCreator groundCreator = new DefaultGroundCreator();
         groundCreator.registerGround('.', Snow::new);
+        groundCreator.registerGround('T', AppleTree::new);
+        groundCreator.registerGround('A', HazelnutTree::new);
+        groundCreator.registerGround('Y', YewBerryTree::new);
 
         List<String> map = Arrays.asList(
                 "........................................",
+                "......T.................................",
+                "...Y....................................",
                 "........................................",
                 "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
+                ".....A..................................",
                 "........................................",
                 "........................................",
                 "........................................",

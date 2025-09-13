@@ -31,6 +31,16 @@ public class Player extends Actor {
     private int warmth;
 
     /**
+     * Maximum hydration level
+     */
+    private static final int MAX_HYDRATION = 20;
+
+    /**
+     * Maximum warmth level
+     */
+    private static final int MAX_WARMTH = 30;
+
+    /**
      * Constructor.
      *
      * @param name        Name to call the player in the UI
@@ -53,8 +63,12 @@ public class Player extends Actor {
      */
     private void decreaseLevels() {
         if (this.hasAbility(Abilities.DRINKING)) {
-            hydration += 4;
+            hydration = Math.min(hydration + 4, MAX_HYDRATION);
             this.disableAbility(Abilities.DRINKING);
+        }
+        if (this.hasAbility(Abilities.EATING)) {
+            hydration = Math.min(hydration + 2, MAX_HYDRATION);
+            this.disableAbility(Abilities.EATING);
         }
 
         hydration--;
@@ -99,7 +113,7 @@ public class Player extends Actor {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         if (!isConscious()) {
-            display.println(unconscious(map));
+            map.removeActor(this);
             return new DoNothingAction();
         }
 
