@@ -33,6 +33,7 @@ public class WanderBehaviour implements Behaviour {
     public Action generateAction(Actor actor, GameMap map) {
         ArrayList<Action> actions = new ArrayList<>();
 
+        // Reference: edu.monash.fit2099.demo.forest
         for (Exit exit : map.locationOf(actor).getExits()) {
             Location destination = exit.getDestination();
             if (destination.canActorEnter(actor)) {

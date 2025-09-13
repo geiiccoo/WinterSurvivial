@@ -23,6 +23,7 @@ import java.util.TreeMap;
 public class Wolf extends Actor {
     /**
      * Map of behaviors with their priorities, lower numbers have higher priority
+     * Reference: edu.monash.fit2099.demo.forest
      */
     private Map<Integer, Behaviour> behaviours = new TreeMap<>();
 
@@ -40,6 +41,7 @@ public class Wolf extends Actor {
     /**
      * Determines the action to take on this turn by evaluating behaviors in priority order.
      * Behaviors with lower priority numbers are evaluated first.
+     * Reference: edu.monash.fit2099.demo.forest
      *
      * @param actions collection of possible Actions for this Actor
      * @param lastAction The Action this Actor took last turn. Can do interesting things in

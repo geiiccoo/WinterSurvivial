@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.weapons.Weapon;
  * Class representing an attack action that can be performed by an actor against a target.
  * This action uses the actor's intrinsic weapon to attack the specified target and
  * handles the consequences if the target becomes unconscious.
+ * Reference: edu.monash.fit2099.demo.forest
  */
 public class AttackAction extends Action {
     /**

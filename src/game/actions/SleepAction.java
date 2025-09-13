@@ -55,6 +55,7 @@ public class SleepAction extends Action {
 
     /**
      * Executes the sleep action for this turn.
+     * Modified from ChatGPT
      *
      * @param actor The actor performing the action.
      * @param map The map the actor is on.
@@ -64,8 +65,6 @@ public class SleepAction extends Action {
     public String execute(Actor actor, GameMap map) {
         if (firstTurn) {
             actor.enableAbility(Abilities.SLEEPING);
-
-            // consume first turn
             remainingTurns--;
             return actor + " sleeps for " + remainingTurns + " turns.";
         } else {
@@ -87,12 +86,13 @@ public class SleepAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        // always show the fixed preview
         return actor + " sleeps for " + initialTurns + " turns";
     }
 
     /**
      * Returns the next action in the sleep sequence.
+     * Modified from ChatGPT
+     *
      * @return  The next SleepAction if more sleep turns remain, null otherwise
      */
     @Override
