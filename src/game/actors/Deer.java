@@ -6,10 +6,16 @@ import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
+import game.behaviours.CollectFruitBehaviour;
+import game.behaviours.FollowBehaviour;
+import game.interfaces.Tameable;
+import game.actions.TameAction;
 import game.behaviours.WanderBehaviour;
 import game.actions.AttackAction;
+import game.interfaces.Consumable;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -18,19 +24,38 @@ import java.util.TreeMap;
  * Class representing a Deer actor in the game.
  * Deer will only wander around the map and do not attack other actors.
  */
-public class Deer extends Actor {
+public class Deer extends Actor implements Tameable {
     /**
      * Map of behaviors with their priorities, lower numbers have higher priority
      * Reference: edu.monash.fit2099.demo.forest
      */
     private Map<Integer, Behaviour> behaviours = new TreeMap<>();
 
+    private Actor owner;
+
     /**
      * Constructs a new Deer with default attributes.
      */
     public Deer() {
         super("Deer", 'd', 50);
-        this.behaviours.put(999, new WanderBehaviour());
+        this.enableAbility(Abilities.HOSTILE_TO_PLAYER);
+        this.behaviours.put(1, new WanderBehaviour());
+        this.owner = null;
+    }
+
+    private void updateBehaviours() {
+        if (this.isTamed() && this.owner != null) {
+            this.behaviours.put(0, new CollectFruitBehaviour(this.owner));
+            this.behaviours.put(1, new FollowBehaviour(this.owner));
+            this.behaviours.put(2, new WanderBehaviour());
+        } else {
+            this.behaviours.clear();
+            this.behaviours.put(0, new WanderBehaviour());
+        }
+    }
+
+    private boolean isConsumable(Item item) {
+        return item.asCapability(Consumable.class).isPresent();
     }
 
     /**
@@ -46,6 +71,8 @@ public class Deer extends Actor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        updateBehaviours();
+
         for (Behaviour behaviour : behaviours.values()) {
             Action action = behaviour.generateAction(this, map);
             if(action != null)
@@ -67,8 +94,38 @@ public class Deer extends Actor {
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = new ActionList();
         if (otherActor.hasAbility(Abilities.CAN_ATTACK)) {
-            actions.add(new AttackAction(this, direction));
+            if (!this.isTamed() || !otherActor.equals(this.getOwner())) {
+                actions.add(new AttackAction(this, direction));
+            }
         }
+
+        for (Item item : otherActor.getItemInventory()) {
+            if (isConsumable(item)) {
+                actions.add(new TameAction(this, item, direction));
+            }
+        }
+
         return actions;
+    }
+
+    @Override
+    public String tame(Actor tamer, Item fruit) {
+        if (!this.isTamed()) {
+            this.owner = tamer;
+            this.disableAbility(Abilities.HOSTILE_TO_PLAYER);
+            return tamer + " tames " + this + " with " + fruit + ".";
+        } else {
+            return this + " is already tamed by " + this.getOwner() + ".";
+        }
+    }
+
+    @Override
+    public boolean isTamed() {
+        return owner != null;
+    }
+
+    @Override
+    public Actor getOwner() {
+        return owner;
     }
 }

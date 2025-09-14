@@ -61,8 +61,8 @@ public class Earth extends World {
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
         this.addGameMap(gameMap);
         gameMap.at(1,3).addActor(new Deer());
-        gameMap.at(3,3).addActor(new Wolf());
-        gameMap.at(3,1).addActor(new Bear());
+        gameMap.at(12,0).addActor(new Wolf());
+        gameMap.at(10,3).addActor(new Bear());
 
         Player player = new Player("Explorer", 'ඞ', 100);
         player.addItemToInventory(new Bedroll());

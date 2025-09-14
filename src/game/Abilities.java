@@ -8,5 +8,6 @@ public enum Abilities {
     SLEEPING,
     DRINKING,
     CAN_ATTACK,
-    EATING
+    EATING,
+    HOSTILE_TO_PLAYER
 }
