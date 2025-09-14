@@ -31,6 +31,9 @@ public class Bear extends Actor implements Tameable {
      */
     private Map<Integer, Behaviour> behaviours = new TreeMap<>();
 
+    /**
+     * The actor who has tamed this bear, null if wild
+     */
     private Actor owner;
 
     /**
@@ -46,11 +49,16 @@ public class Bear extends Actor implements Tameable {
         this.owner = null;
     }
 
+    /**
+     * Updates the bear's behavior priorities based on its tamed status.
+     * Tamed bear prioritize defending owner, following their owner, then collecting fruits.
+     * Wild bear only wander around the map and attack other animals.
+     */
     private void updateBehaviours() {
         if (this.isTamed() && this.owner != null) {
             this.behaviours.put(0, new DefendBehaviour(this.owner));
-            this.behaviours.put(1, new CollectFruitBehaviour(this.owner));
-            this.behaviours.put(2, new FollowBehaviour(this.owner));
+            this.behaviours.put(1, new FollowBehaviour(this.owner));
+            this.behaviours.put(2, new CollectFruitBehaviour(this.owner));
             this.behaviours.put(3, new WanderBehaviour());
         } else {
             this.behaviours.clear();
@@ -59,6 +67,12 @@ public class Bear extends Actor implements Tameable {
         }
     }
 
+    /**
+     * Helper function to check if an item is consumable.
+     *
+     * @param item  the Item to check
+     * @return      true if the item implements the Consumable interface, false otherwise
+     */
     private boolean isConsumable(Item item) {
         return item.asCapability(Consumable.class).isPresent();
     }
@@ -114,6 +128,13 @@ public class Bear extends Actor implements Tameable {
         return actions;
     }
 
+    /**
+     * Attempts to tame this bear using the provided food item.
+     *
+     * @param tamer the Actor attempting to tame this tameable
+     * @param fruit  the Item being used as food for taming
+     * @return      a String describing the result of the taming attempt
+     */
     @Override
     public String tame(Actor tamer, Item fruit) {
         if (!this.isTamed()) {
@@ -125,11 +146,21 @@ public class Bear extends Actor implements Tameable {
         }
     }
 
+    /**
+     * Checks if this bear is currently tamed.
+     *
+     * @return  true if this bear has an owner, false if it's wild
+     */
     @Override
     public boolean isTamed() {
         return owner != null;
     }
 
+    /**
+     * Gets the owner of this tamed bear.
+     *
+     * @return  the Actor who owns this bear, or null if it's wild
+     */
     @Override
     public Actor getOwner() {
         return owner;
